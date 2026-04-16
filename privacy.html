@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy — Tiny Trouble Tower</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #1b1540;
+            background-image:
+                radial-gradient(ellipse 100% 70% at 0% 0%, rgba(236, 72, 153, 0.14), transparent 50%),
+                radial-gradient(ellipse 80% 60% at 100% 100%, rgba(129, 212, 250, 0.12), transparent 50%),
+                linear-gradient(175deg, #120c2e 0%, #1a1748 50%, #152238 100%);
+            color: #c7d2fe;
+            line-height: 1.78;
+            min-height: 100vh;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+            background-image:
+                radial-gradient(1.5px 1.5px at 25% 25%, #fff, transparent),
+                radial-gradient(1px 1px at 75% 40%, #fff, transparent),
+                radial-gradient(2px 2px at 50% 80%, #fff, transparent);
+            background-size: 100% 100%;
+        }
+
+        .wrap {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 40px 20px 72px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-card {
+            background: linear-gradient(155deg, rgba(45, 40, 95, 0.9) 0%, rgba(25, 30, 72, 0.95) 100%);
+            border: 2px solid rgba(255, 213, 128, 0.35);
+            border-radius: 28px;
+            padding: 32px 28px 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+            text-align: center;
+        }
+
+        .hero-card h1 {
+            font-family: 'Sniglet', cursive;
+            font-size: clamp(1.65rem, 5vw, 2.1rem);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .hero-card h1 span {
+            background: linear-gradient(95deg, #fde68a 0%, #f9a8d4 50%, #c4b5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-card .tag {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #a5b4fc;
+        }
+
+        .intro {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #e0e7ff;
+            line-height: 1.72;
+            margin-top: 18px;
+            text-align: left;
+        }
+
+        dl.faq {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .faq-item {
+            background: rgba(0, 0, 0, 0.22);
+            border-radius: 20px;
+            border: 2px solid rgba(129, 212, 250, 0.28);
+            overflow: hidden;
+        }
+
+        .faq-item dt {
+            font-family: 'Sniglet', cursive;
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #fbcfe8;
+            padding: 18px 20px 10px;
+            letter-spacing: 0.02em;
+        }
+
+        .faq-item dd {
+            padding: 0 20px 18px;
+            font-size: 0.95rem;
+            color: #c7d2fe;
+        }
+
+        .faq-item dd strong {
+            color: #fef3c7;
+            font-weight: 700;
+        }
+
+        .faq-item.alt {
+            border-color: rgba(52, 211, 153, 0.3);
+        }
+
+        .faq-item.alt dt {
+            color: #86efac;
+        }
+
+        .ribbon {
+            margin: 32px 0 28px;
+            text-align: center;
+            font-family: 'Sniglet', cursive;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #fde68a;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .ribbon::before,
+        .ribbon::after {
+            content: "";
+            display: inline-block;
+            width: 36px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #fbbf24, transparent);
+            vertical-align: middle;
+            margin: 0 12px;
+            border-radius: 2px;
+        }
+
+        .closing {
+            font-size: 0.93rem;
+            color: #a5b4fc;
+            font-weight: 600;
+            text-align: center;
+            padding: 22px;
+            border-radius: 16px;
+            background: rgba(99, 102, 241, 0.12);
+            border: 2px dashed rgba(165, 180, 252, 0.35);
+            margin-bottom: 36px;
+        }
+
+        .closing strong {
+            color: #fde68a;
+        }
+
+        nav.home {
+            text-align: center;
+        }
+
+        nav.home a {
+            display: inline-block;
+            font-family: 'Sniglet', cursive;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 999px;
+            background: linear-gradient(145deg, #f472b6 0%, #db2777 100%);
+            box-shadow: 0 10px 28px rgba(219, 39, 119, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        nav.home a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(219, 39, 119, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stars" aria-hidden="true"></div>
+
+    <div class="wrap">
+        <header class="hero-card">
+            <h1><span>Privacy</span> in plain English</h1>
+            <p class="tag">Tiny Trouble Tower · April 2026</p>
+            <p class="intro">This page describes how the <strong>Tiny Trouble Tower</strong> iOS app treats information when you install it from Apple’s App Store. Apple still runs the store, your Apple ID, and system services—those follow Apple’s own policies.</p>
+        </header>
+
+        <p class="ribbon">Questions &amp; answers</p>
+
+        <dl class="faq">
+            <div class="faq-item">
+                <dt>Which app does this cover?</dt>
+                <dd>Only the <strong>Tiny Trouble Tower</strong> build distributed on the App Store. If features change in a future update, the general ideas here still describe the spirit of the product unless the store listing says otherwise.</dd>
+            </div>
+
+            <div class="faq-item alt">
+                <dt>Does the game collect personal data?</dt>
+                <dd>According to the App Store “App Privacy” section for this title, the developer has indicated <strong>Data Not Collected</strong>—meaning the app is not designed to collect data through the labeled categories Apple asks about. If that label ever changes, the App Store screen is the official summary.</dd>
+            </div>
+
+            <div class="faq-item">
+                <dt>What stays on my iPhone?</dt>
+                <dd>Like many games, progress such as <strong>scores, settings, or unlocks</strong> may be stored locally on your device. That information is not described here as being uploaded by the app for the practices covered by the current store disclosure.</dd>
+            </div>
+
+            <div class="faq-item alt">
+                <dt>What about kids?</dt>
+                <dd>The game is rated <strong>4+</strong>. Caregivers can use Apple’s parental controls (for example Screen Time) to manage downloads and play time.</dd>
+            </div>
+
+            <div class="faq-item">
+                <dt>Who else sees anything?</dt>
+                <dd>Downloading and updating always involves <strong>Apple’s platform</strong>. This text does not list any other services, contact methods, or external pages.</dd>
+            </div>
+
+            <div class="faq-item alt">
+                <dt>Will this wording change?</dt>
+                <dd>Yes, occasionally—for clarity or to match an updated store listing. The <strong>date</strong> in the card above marks the latest pass on this page.</dd>
+            </div>
+        </dl>
+
+        <p class="closing"><strong>Reminder:</strong> For the definitive privacy nutrition label, open the Tiny Trouble Tower page in the App Store and read Apple’s “App Privacy” section there.</p>
+
+        <nav class="home">
+            <a href="index.html">Back to game overview</a>
+        </nav>
+    </div>
+</body>
+
+</html>

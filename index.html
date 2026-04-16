@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiny Trouble Tower — Mood-driven physics stacking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #1b1540;
+            background-image:
+                radial-gradient(ellipse 100% 80% at 50% -20%, rgba(255, 183, 77, 0.22), transparent 55%),
+                radial-gradient(ellipse 70% 50% at 10% 100%, rgba(129, 212, 250, 0.12), transparent 50%),
+                radial-gradient(ellipse 60% 45% at 95% 80%, rgba(236, 72, 153, 0.1), transparent 45%),
+                linear-gradient(168deg, #120c2e 0%, #1e1a4a 40%, #152238 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            position: relative;
+            overflow-x: hidden;
+            color: #e8ecf4;
+        }
+
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+            background-image:
+                radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+                radial-gradient(1.5px 1.5px at 60% 70%, #fff, transparent),
+                radial-gradient(1px 1px at 80% 20%, #fff, transparent),
+                radial-gradient(2px 2px at 40% 85%, #fff, transparent),
+                radial-gradient(1px 1px at 10% 60%, #fff, transparent);
+            background-size: 100% 100%;
+        }
+
+        .container {
+            background: linear-gradient(155deg, rgba(45, 40, 95, 0.88) 0%, rgba(25, 30, 72, 0.94) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 28px;
+            border: 2px solid rgba(255, 213, 128, 0.35);
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+                0 28px 64px rgba(0, 0, 0, 0.45),
+                0 0 80px rgba(129, 212, 250, 0.08);
+            max-width: 620px;
+            width: 100%;
+            padding: 44px 38px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tower-art {
+            width: 120px;
+            height: 110px;
+            margin: 0 auto 22px;
+            position: relative;
+        }
+
+        .tower-art .block {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 12px;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        .tower-art .b1 {
+            bottom: 0;
+            width: 88px;
+            height: 28px;
+            background: linear-gradient(180deg, #ec4899 0%, #db2777 100%);
+            transform: translateX(-50%) rotate(-2deg);
+        }
+
+        .tower-art .b2 {
+            bottom: 30px;
+            width: 72px;
+            height: 26px;
+            background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+            transform: translateX(-50%) rotate(3deg);
+        }
+
+        .tower-art .b3 {
+            bottom: 58px;
+            width: 56px;
+            height: 24px;
+            background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+            transform: translateX(-50%) rotate(-4deg);
+        }
+
+        .tower-art .b4 {
+            bottom: 84px;
+            width: 40px;
+            height: 22px;
+            background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
+            transform: translateX(-50%) rotate(2deg);
+        }
+
+        h1 {
+            font-family: 'Sniglet', cursive;
+            font-size: 2.15rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            margin-bottom: 6px;
+            line-height: 1.12;
+            color: #fff;
+        }
+
+        h1 .gradient {
+            background: linear-gradient(95deg, #fde68a 0%, #fdba74 40%, #f9a8d4 70%, #c4b5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #a5b4fc;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+        }
+
+        .badge {
+            background: rgba(251, 191, 36, 0.2);
+            border: 2px solid rgba(251, 191, 36, 0.45);
+            color: #fde68a;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .badge.sky {
+            background: rgba(129, 212, 250, 0.15);
+            border-color: rgba(129, 212, 250, 0.4);
+            color: #bae6fd;
+        }
+
+        .description {
+            text-align: left;
+            color: #c7d2fe;
+            line-height: 1.82;
+            font-size: 0.98rem;
+            margin-bottom: 26px;
+        }
+
+        .description strong {
+            color: #fef3c7;
+            font-weight: 700;
+        }
+
+        .panel {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.22);
+            border-radius: 18px;
+            border: 2px solid rgba(236, 72, 153, 0.35);
+            padding: 22px 24px;
+            margin-bottom: 24px;
+        }
+
+        .panel h3 {
+            font-family: 'Sniglet', cursive;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #fbcfe8;
+            letter-spacing: 0.04em;
+            margin-bottom: 14px;
+        }
+
+        .panel ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .panel li {
+            color: #c7d2fe;
+            padding: 7px 0 7px 30px;
+            position: relative;
+            font-size: 0.94rem;
+            line-height: 1.58;
+        }
+
+        .panel li::before {
+            content: "★";
+            position: absolute;
+            left: 0;
+            color: #fbbf24;
+            font-size: 0.75rem;
+            top: 9px;
+        }
+
+        .features {
+            text-align: left;
+            margin-bottom: 28px;
+        }
+
+        .features h3 {
+            font-family: 'Sniglet', cursive;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #86efac;
+            letter-spacing: 0.03em;
+            margin-bottom: 12px;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features li {
+            color: #c7d2fe;
+            padding: 8px 0 8px 28px;
+            position: relative;
+            font-size: 0.94rem;
+            line-height: 1.58;
+        }
+
+        .features li::before {
+            content: "▸";
+            position: absolute;
+            left: 2px;
+            color: #34d399;
+            font-weight: 700;
+        }
+
+        .app-store-button {
+            display: inline-block;
+            background: linear-gradient(145deg, #f472b6 0%, #db2777 100%);
+            color: #fff;
+            padding: 16px 38px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: none;
+            box-shadow: 0 10px 32px rgba(219, 39, 119, 0.45);
+        }
+
+        .app-store-button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 40px rgba(219, 39, 119, 0.55);
+            color: #fff;
+        }
+
+        .footer {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 2px dashed rgba(165, 180, 252, 0.25);
+            font-size: 0.86rem;
+            color: #818cf8;
+            font-weight: 600;
+        }
+
+        .footer a {
+            color: #fde68a;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+            color: #fef3c7;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.75rem; }
+            .container { padding: 32px 22px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stars" aria-hidden="true"></div>
+
+    <div class="container">
+        <div class="tower-art" role="img" aria-label="Colorful stacked tower blocks">
+            <span class="block b1"></span>
+            <span class="block b2"></span>
+            <span class="block b3"></span>
+            <span class="block b4"></span>
+        </div>
+        <h1><span class="gradient">Tiny Trouble Tower</span></h1>
+        <p class="subtitle">Mood-driven physics stack</p>
+
+        <div class="badges">
+            <span class="badge">Free</span>
+            <span class="badge sky">Simulation</span>
+            <span class="badge">iPhone &amp; iPad</span>
+            <span class="badge sky">4+</span>
+        </div>
+
+        <div class="description">
+            <p><strong>Tiny Trouble Tower</strong> is a physics-based stacking game where your tower is built from quirky living characters and oddball props—each with its own mood, wobble, and sense of humor. Drop carefully, balance the stack, and chase height and score while the crew reacts under your fingertips. A sleepy piece might slide; a proud one might poke the sky; a stressed one might jitter at the worst moment. Every placement nudges the physics story in a new direction.</p>
+            <p style="margin-top:14px">Beyond plain “stack higher,” the game layers in <strong>Mood Physics</strong> (how a mood changes weight, bounce, and tilt) and <strong>Mood Chains</strong> (how neighbors react to each other), so one small bump can ripple into a glorious cartoon collapse—or a clutch save.</p>
+        </div>
+
+        <div class="panel">
+            <h3>What you actually do</h3>
+            <ul>
+                <li>Drop and balance expressive pieces in 2D physics stacking.</li>
+                <li>Watch moods shift movement, balance, and how the tower “feels.”</li>
+                <li>Trigger chain reactions when characters influence neighbors.</li>
+                <li>Pursue endless runs, missions, and daily challenges with fresh twists.</li>
+            </ul>
+        </div>
+
+        <div class="features">
+            <h3>Why it is a blast</h3>
+            <ul>
+                <li><strong>Readable chaos:</strong> big animations, clear cause-and-effect, satisfying collapses.</li>
+                <li><strong>Always a new story:</strong> moods and chains keep runs from feeling samey.</li>
+                <li><strong>Pick-up pace:</strong> short rounds with a strong “one more try” loop.</li>
+                <li><strong>Room to grow:</strong> character book, unlockables, and modifiers to discover.</li>
+            </ul>
+        </div>
+
+        <a href="https://apps.apple.com/us/app/tiny-trouble-tower/id6762023131?uo=4" class="app-store-button" target="_blank" rel="noopener noreferrer">
+            Get it on the App Store
+        </a>
+
+        <div class="footer">
+            <a href="privacy.html">Privacy</a> &nbsp;·&nbsp; Tiny Trouble Tower
+        </div>
+    </div>
+</body>
+
+</html>
